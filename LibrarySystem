@@ -1,0 +1,155 @@
+import java.util.*;
+
+class Book{
+int id;
+String title;
+String author;
+boolean issued;
+
+Book(int id,String title,String author){
+this.id=id;
+this.title=title;
+this.author=author;
+this.issued=false;
+}
+
+void display(){
+System.out.println("Book ID: "+id);
+System.out.println("Title: "+title);
+System.out.println("Author: "+author);
+System.out.println("Status: "+(issued?"Issued":"Available"));
+System.out.println();
+}
+}
+
+public class LibrarySystem{
+public static void main(String[]args){
+Scanner sc=new Scanner(System.in);
+ArrayList<Book>books=new ArrayList<>();
+
+while(true){
+System.out.println("\n===== Library System =====");
+System.out.println("1.Add Book");
+System.out.println("2.View Books");
+System.out.println("3.Search Book");
+System.out.println("4.Issue Book");
+System.out.println("5.Return Book");
+System.out.println("6.Delete Book");
+System.out.println("7.Exit");
+System.out.print("Enter Choice: ");
+
+int choice=sc.nextInt();
+
+switch(choice){
+
+case 1:
+System.out.print("Enter Book ID: ");
+int id=sc.nextInt();
+sc.nextLine();
+
+System.out.print("Enter Book Title: ");
+String title=sc.nextLine();
+
+System.out.print("Enter Author Name: ");
+String author=sc.nextLine();
+
+books.add(new Book(id,title,author));
+System.out.println("Book Added Successfully");
+break;
+
+case 2:
+if(books.isEmpty()){
+System.out.println("No Books Available");
+}else{
+for(Book b:books){
+b.display();
+}
+}
+break;
+
+case 3:
+System.out.print("Enter Book ID: ");
+int search=sc.nextInt();
+boolean found=false;
+
+for(Book b:books){
+if(b.id==search){
+b.display();
+found=true;
+break;
+}
+}
+
+if(!found){
+System.out.println("Book Not Found");
+}
+break;
+
+case 4:
+System.out.print("Enter Book ID: ");
+int issue=sc.nextInt();
+boolean issued=false;
+
+for(Book b:books){
+if(b.id==issue && !b.issued){
+b.issued=true;
+issued=true;
+System.out.println("Book Issued Successfully");
+break;
+}
+}
+
+if(!issued){
+System.out.println("Book Not Available");
+}
+break;
+
+case 5:
+System.out.print("Enter Book ID: ");
+int ret=sc.nextInt();
+boolean returned=false;
+
+for(Book b:books){
+if(b.id==ret && b.issued){
+b.issued=false;
+returned=true;
+System.out.println("Book Returned Successfully");
+break;
+}
+}
+
+if(!returned){
+System.out.println("Invalid Book ID");
+}
+break;
+
+case 6:
+System.out.print("Enter Book ID: ");
+int delete=sc.nextInt();
+boolean deleted=false;
+
+for(int i=0;i<books.size();i++){
+if(books.get(i).id==delete){
+books.remove(i);
+deleted=true;
+System.out.println("Book Deleted Successfully");
+break;
+}
+}
+
+if(!deleted){
+System.out.println("Book Not Found");
+}
+break;
+
+case 7:
+System.out.println("Thank You");
+sc.close();
+return;
+
+default:
+System.out.println("Invalid Choice");
+}
+}
+}
+}
